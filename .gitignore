@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build & log outputs
+dist/
+dist-ssr/
+*.log
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Archives and local documents
+*.zip
+*.pdf
+*.docx
+*.pptx
+DNS_System_Design*
+Aarti_Thakur_Resume*
+resume.*
+github_profile_README.md
+VeriText_API_Testing.postman_collection.json
+VeriText_Evaluation_Report.html
