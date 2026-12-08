@@ -5,10 +5,10 @@ VeriText is a full-stack academic integrity and source code / text similarity re
 
 The platform includes instructor and student authentication, a protected assignment dashboard, code generation, submission processing supporting direct input and file attachments (`.java`, `.py`, `.cpp`, `.txt`), cross-submission pairwise matrix computation, persistent similarity reports, and an interactive review dashboard with a real-time similarity threshold slider. Application data is persisted in MongoDB Atlas and managed through a modular Express REST API.
 
-* **Live Web Application:** [rt2407-08.github.io/The_Assignment_Plagiarism](https://rt2407-08.github.io/The_Assignment_Plagiarism/)
+* **Live Web Application:** [aarti3165-beai.github.io/The_Assignment_Plagiarism](https://aarti3165-beai.github.io/The_Assignment_Plagiarism/)
 * **Backend service:** [veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints base:** [veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
-* **GitHub repository:** [rt2407-08/The_Assignment_Plagiarism](https://github.com/rt2407-08/The_Assignment_Plagiarism)
+* **GitHub repository:** [aarti3165-beai/The_Assignment_Plagiarism](https://github.com/aarti3165-beai/The_Assignment_Plagiarism)
 
 ---
 
@@ -140,11 +140,11 @@ VeriText follows a strict **Model-View-Controller (MVC)** architectural pattern 
 
 ### MVC Responsibilities:
 * **Model:** Defines Mongoose database schemas, validation rules, and indexes (`Assignment`, `Submission`, `Student`, `Instructor`, `SimilarityReport`).
-* **View:** The user interface presentation layer located in `frontend/`, providing interactive dashboards, real-time threshold filtering, and comparison tables.
-* **Controller:** Contains core business logic, input sanitization, database queries, and response formatting (`backend/controllers/`).
-* **Route:** Maps HTTP methods and URL paths to specific controller handlers (`backend/routes/`).
+* **View:** The user interface presentation layer located in `FE/` (React + Vite) and `CE1/` (Vanilla HTML/CSS/JS + `localStorage`), providing interactive dashboards, real-time threshold filtering, and comparison tables.
+* **Controller:** Contains core business logic, input sanitization, database queries, and response formatting (`CE2/src/controllers/`).
+* **Route:** Maps HTTP methods and URL paths to specific controller handlers (`CE2/src/routes/`).
 * **Middleware:** Performs cross-cutting tasks such as role-based JWT validation (`authMiddleware.js`) and in-memory file uploads (`uploadMiddleware.js`).
-* **Utils / Engines:** Standalone algorithmic logic (`ngramSimilarity.js`) handles tokenization, normalization, and Jaccard mathematics independently of HTTP controllers.
+* **Utils / Engines:** Standalone algorithmic logic (`ngramSimilarity.js`, `submissionCheck.js`) handles tokenization, normalization, Jaccard mathematics, and duplicate submission checks independently of HTTP controllers.
 
 ---
 
@@ -152,59 +152,66 @@ VeriText follows a strict **Model-View-Controller (MVC)** architectural pattern 
 
 ```text
 The_Assignment_Plagiarism/
-├── backend/                                # Node.js / Express MVC Server
-│   ├── config/                             # Server & database configuration
-│   ├── controllers/                        # Business logic & request orchestration
-│   │   ├── assignmentController.js         # Assignment CRUD & code generation
-│   │   ├── instructorController.js         # Instructor signup & JWT login
-│   │   ├── studentController.js            # Student signup & roll-number login
-│   │   ├── submissionController.js         # Text & Multer file submissions
-│   │   └── similarityReportController.js   # Pairwise n-gram report calculation
-│   ├── middleware/                         # Request interceptors
-│   │   ├── authMiddleware.js               # JWT role validation (instructor/student)
-│   │   └── uploadMiddleware.js             # Multer in-memory storage for file uploads
-│   ├── models/                             # Mongoose database schemas
-│   │   ├── Assignment.js                   # Questions, constraints, thresholds
-│   │   ├── Instructor.js                   # Instructor profiles with bcrypt passwords
-│   │   ├── Student.js                      # Student profiles (roll number / email)
-│   │   ├── Submission.js                   # Student answers, file buffers, timestamps
-│   │   └── SimilarityReport.js             # Pairwise similarity matrix & flags
-│   ├── routes/                             # Modular REST API endpoints
-│   │   ├── assignmentRoutes.js             # Routes for /api/assignments
-│   │   ├── instructorRoutes.js             # Routes for /api/instructors
-│   │   ├── studentRoutes.js                # Routes for /api/students
-│   │   ├── submissionRoutes.js             # Routes for /api/submissions
-│   │   └── similarityReportRoutes.js       # Routes for /api/similarity-reports
-│   ├── utils/                              # Mathematical & algorithmic engines
-│   │   └── ngramSimilarity.js              # Server-side N-gram & Jaccard algorithm
-│   ├── .env.example                        # Safe template for environment variables
-│   ├── package.json                        # Backend dependencies & scripts
-│   └── server.js                           # Express application entry point (0.0.0.0)
-│
-├── frontend/                               # React & Modern Web Frontend
-│   ├── css/                                # Global styles & responsive layouts
-│   ├── dist/                               # Production Vite bundle
-│   ├── js/                                 # API communication & UI rendering
-│   │   ├── instructor.js                   # Instructor dashboard & assignment forms
-│   │   ├── report.js                       # Similarity report UI, slider & comparison toggle
-│   │   ├── student.js                      # Student assignment viewer & submission form
-│   │   └── student-auth.js                 # Student login & session handling
-│   ├── public/                             # Static SVGs, icons, and assets
-│   ├── src/                                # React application source (Vite)
-│   │   ├── services/api.js                 # Cloud API integration layer
-│   │   ├── App.jsx                         # React dashboard root component
-│   │   └── main.jsx                        # React DOM mounting
+├── CE1/                                    # Phase 1: Vanilla HTML, CSS, JS & localStorage
+│   ├── css/style.css                       # Global styles & responsive layouts
+│   ├── js/                                 # Client-side auth, similarity, and localStorage logic
 │   ├── index.html                          # Landing page
-│   ├── instructor.html                     # Instructor management dashboard
-│   ├── report.html                         # Detailed plagiarism report & comparison page
+│   ├── instructor.html                     # Instructor dashboard
+│   ├── report.html                         # Similarity report page
 │   ├── student.html                        # Student submission portal
 │   ├── login.html / signup.html            # Instructor authentication pages
-│   ├── student-login.html / signup.html    # Student authentication pages
-│   ├── package.json                        # Frontend dependencies (React, Vite)
-│   └── vite.config.js                      # Multi-page build configuration
+│   ├── student-login.html / student-signup.html
+│   └── readme.md                           # CE1 notes
 │
-├── .gitignore                              # Protects secrets (.env) & build artifacts
-├── package.json                            # Root workspace scripts (runner)
+├── CE2/                                    # Phase 2: Node.js / Express / MongoDB MVC Backend
+│   ├── src/
+│   │   ├── controllers/                    # Business logic & request orchestration
+│   │   │   ├── assignmentController.js     # Assignment CRUD & code generation
+│   │   │   ├── instructorController.js     # Instructor signup & JWT login
+│   │   │   ├── studentController.js        # Student signup & roll-number login
+│   │   │   ├── submissionController.js     # Text & Multer file submissions
+│   │   │   └── similarityReportController.js # Pairwise n-gram report calculation
+│   │   ├── middleware/                     # Request interceptors
+│   │   │   ├── authMiddleware.js           # JWT role validation (instructor/student)
+│   │   │   └── uploadMiddleware.js         # Multer in-memory storage for file uploads
+│   │   ├── models/                         # Mongoose database schemas
+│   │   │   ├── Assignment.js               # Questions, constraints, thresholds
+│   │   │   ├── Instructor.js               # Instructor profiles with bcrypt passwords
+│   │   │   ├── Student.js                  # Student profiles (roll number / email)
+│   │   │   ├── Submission.js               # Student answers, file buffers, timestamps
+│   │   │   └── SimilarityReport.js         # Pairwise similarity matrix & flags
+│   │   ├── routes/                         # Modular REST API endpoints
+│   │   │   ├── authRoutes.js               # Standard /api/auth routes
+│   │   │   ├── assignmentRoutes.js         # Routes for /api/assignments
+│   │   │   ├── instructorRoutes.js         # Routes for /api/instructors
+│   │   │   ├── studentRoutes.js            # Routes for /api/students
+│   │   │   ├── submissionRoutes.js         # Routes for /api/submissions
+│   │   │   └── similarityReportRoutes.js   # Routes for /api/similarity-reports
+│   │   ├── utils/                          # Algorithmic & validation utilities
+│   │   │   ├── ngramSimilarity.js          # Server-side N-gram & Jaccard algorithm
+│   │   │   └── submissionCheck.js          # Duplicate submission check helper
+│   │   └── server.js                       # Express application & MongoDB connection
+│   ├── .env.example                        # Safe template for environment variables
+│   ├── package.json                        # Backend dependencies & scripts
+│   └── server.js                           # Entry point forwarding to src/server.js
+│
+├── FE/                                     # Phase 3: React + Vite Frontend
+│   ├── public/                             # Static SVGs and favicon assets
+│   ├── src/
+│   │   ├── assets/                         # Images and icons
+│   │   ├── components/                     # Reusable UI components (common, dashboard, instructor, student)
+│   │   ├── context/                        # AuthContext & ThemeContext
+│   │   ├── pages/                          # Page views (Landing, Dashboard, Student, Auth)
+│   │   ├── services/api.js                 # Backend API integration layer
+│   │   ├── styles/                         # Modular CSS themes & layouts
+│   │   ├── utils/                          # Client-side similarity & submission parsing
+│   │   ├── App.jsx                         # React Router root component
+│   │   └── main.jsx                        # React DOM mounting
+│   ├── index.html                          # Vite HTML entry
+│   ├── package.json                        # Frontend dependencies (React, Vite)
+│   └── vite.config.js                      # Vite configuration
+│
+├── .gitignore                              # Protects secrets (.env), node_modules & build artifacts
 └── README.md                               # Project documentation
 ```
 
@@ -220,18 +227,18 @@ The_Assignment_Plagiarism/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/rt2407-08/The_Assignment_Plagiarism.git
+git clone https://github.com/aarti3165-beai/The_Assignment_Plagiarism.git
 cd The_Assignment_Plagiarism
 ```
 
-### 2. Install backend dependencies
+### 2. Install backend dependencies (`CE2`)
 ```bash
-cd backend
+cd CE2
 npm install
 ```
 
 ### 3. Create the environment file
-Create a file named `.env` inside the `backend/` directory:
+Create a file named `.env` inside the `CE2/` directory:
 ```env
 PORT=5000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.g6nere2.mongodb.net/VeriText?retryWrites=true&w=majority
@@ -252,14 +259,16 @@ The backend binds to `0.0.0.0` and listens on port `5000` by default:
 * Local server: `http://localhost:5000`
 * Local API base: `http://localhost:5000/api`
 
-### 5. Start the frontend
+### 5. Start the React frontend (`FE`)
 Open a separate terminal:
 ```bash
-cd frontend
+cd FE
 npm install
 npm run dev
 ```
-Open `http://localhost:5173` in your browser. All API requests from the frontend communicate with the backend.
+Open `http://localhost:5173` in your browser. All API requests from the React frontend communicate with the `CE2` backend.
+
+*(To view the Phase 1 `CE1` vanilla JS + `localStorage` version, open `CE1/index.html` in a browser or serve `CE1/` with a static server.)*
 
 ### 6. Confirm local connectivity
 Verify that the server and database are functioning by sending a GET request:
@@ -409,7 +418,7 @@ Example Similarity Report Response:
 
 ## 🧠 Similarity engine
 
-The plagiarism detection engine runs server-side in `backend/utils/ngramSimilarity.js`. It executes a four-stage analysis:
+The plagiarism detection engine runs server-side in `CE2/src/utils/ngramSimilarity.js`. It executes a four-stage analysis:
 
 ### 1. Preprocessing & Normalization
 * **Text Answers:** Normalizes letter cases, strips leading/trailing punctuation, and condenses multiple whitespace characters into single spaces.
@@ -470,12 +479,12 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 | :--- | :--- | :--- | :---: |
 | **Backend API** | Render.com | [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com) | ✅ Live |
 | **Database** | MongoDB Atlas | Cloud Cluster (`0.0.0.0/0` Whitelist) | ✅ Connected |
-| **Source Code** | GitHub | [rt2407-08/The_Assignment_Plagiarism](https://github.com/rt2407-08/The_Assignment_Plagiarism) | ✅ Active |
+| **Source Code** | GitHub | [aarti3165-beai/The_Assignment_Plagiarism](https://github.com/aarti3165-beai/The_Assignment_Plagiarism) | ✅ Active |
 
 ### Deploying on Render.com
 1. Connect your GitHub repository to Render as a **Web Service**.
 2. Configure build and start parameters:
-   * **Root Directory:** `backend`
+   * **Root Directory:** `CE2`
    * **Build Command:** `npm install`
    * **Start Command:** `npm start` (or `node src/server.js`)
 3. Add environment variables in the Render dashboard:
@@ -516,21 +525,8 @@ VeriText delivers full-stack academic integrity verification, automated submissi
 
 ## 🔗 Live Application Links
 
-* **Live Web Application:** [https://rt2407-08.github.io/The_Assignment_Plagiarism/](https://rt2407-08.github.io/The_Assignment_Plagiarism/)
+* **Live Web Application:** [https://aarti3165-beai.github.io/The_Assignment_Plagiarism/](https://aarti3165-beai.github.io/The_Assignment_Plagiarism/)
 * **Live Backend Service:** [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints Directory:** [https://veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
 * **Sample Live Similarity Report:** [https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report](https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report)
-* **GitHub Repository:** [https://github.com/rt2407-08/The_Assignment_Plagiarism](https://github.com/rt2407-08/The_Assignment_Plagiarism)
-
----
-
-## 👥 Contributors
-
-* **Aarti Thakur** ([@rt2407-08](https://github.com/rt2407-08))
-* **Ishita Dahiya** ([@ishitadahiya53-sys](https://github.com/ishitadahiya53-sys))
-* **Krrish Makkar** ([@Krrish-1845](https://github.com/Krrish-1845))
-
----
-
-## 📄 License & Academic Integrity
-This project is developed for educational and continuous academic evaluation purposes. Built with ❤️ by Aarti Thakur, Ishita Dahiya, and Krrish Makkar.
+* **GitHub Repository:** [https://github.com/aarti3165-beai/VeriText](https://github.com/aarti3165-beai/VeriText)
