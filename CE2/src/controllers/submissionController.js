@@ -2,6 +2,9 @@
 const mongoose = require("mongoose");
 const Submission = require("../models/Submission");
 const Assignment = require("../models/Assignment");
+const {
+  findExistingStudentSubmission
+} = require("../utils/submissionCheck");
 
 // Create a student submission (supports direct content and optional Multer file upload)
 const createSubmission = async (req, res) => {
@@ -10,6 +13,7 @@ const createSubmission = async (req, res) => {
       assignmentId,
       studentName,
       studentId,
+      studentEmail,
       content
     } = req.body;
 
@@ -48,10 +52,35 @@ const createSubmission = async (req, res) => {
       });
     }
 
+    const resolvedEmail = String(
+      req.user?.email || studentEmail || ""
+    )
+      .trim()
+      .toLowerCase();
+    const resolvedStudentId = String(
+      req.user?.studentId || studentId || ""
+    ).trim();
+
+    const duplicate = await findExistingStudentSubmission({
+      assignmentId: assignment._id,
+      studentEmail: resolvedEmail,
+      studentId: resolvedStudentId
+    });
+
+    if (duplicate) {
+      return res.status(409).json({
+        success: false,
+        alreadySubmitted: true,
+        message:
+          "You have already submitted this assignment. Duplicate submissions are not allowed."
+      });
+    }
+
     const submission = await Submission.create({
       assignmentId: assignment._id,
       studentName: String(studentName).trim(),
-      studentId: String(studentId).trim(),
+      studentId: resolvedStudentId,
+      studentEmail: resolvedEmail || null,
       content: String(content).trim(),
       fileName: req.file ? req.file.originalname : undefined
     });

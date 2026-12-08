@@ -3,6 +3,9 @@ const mongoose = require("mongoose");
 const Assignment = require("../models/Assignment");
 const Submission = require("../models/Submission");
 const Instructor = require("../models/Instructor");
+const {
+  findExistingStudentSubmission
+} = require("../utils/submissionCheck");
 
 // =====================================
 // GET ALL ASSIGNMENTS
@@ -76,6 +79,28 @@ const getAssignmentByCode = async (req, res) => {
         success: false,
         message: "Assignment code not found. Please check the code."
       });
+    }
+
+    const requesterEmail =
+      req.user?.email || req.query.studentEmail || "";
+    const requesterStudentId =
+      req.user?.studentId || req.query.studentId || "";
+
+    if (requesterEmail || requesterStudentId) {
+      const existing = await findExistingStudentSubmission({
+        assignmentId: assignment._id,
+        studentEmail: requesterEmail,
+        studentId: requesterStudentId
+      });
+
+      if (existing) {
+        return res.status(403).json({
+          success: false,
+          alreadySubmitted: true,
+          message:
+            "You have already submitted this assignment. Only one submission per student is allowed."
+        });
+      }
     }
 
     return res.status(200).json({

@@ -14,8 +14,10 @@ const {
   getAssignmentSimilarityReport
 } = require("../controllers/similarityReportController");
 
+const { optionalToken } = require("../middleware/authMiddleware");
+
 router.get("/", getAllAssignments);
-router.get("/code/:code", getAssignmentByCode);
+router.get("/code/:code", optionalToken, getAssignmentByCode);
 router.get("/:id/similarity-report", getAssignmentSimilarityReport);
 router.post("/", createAssignment);
 router.patch("/:id", updateAssignment);
