@@ -1,0 +1,243 @@
+/* Scoped bottom sections (Features, Dark-Teal CTA Card, Footer) for LandingPage */
+.vt-l-bottom-wrap {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.vt-l-bottom-wrap *,
+.vt-l-bottom-wrap *::before,
+.vt-l-bottom-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vt-l-section {
+  padding: 76px 24px;
+  background: #f1f7f6;
+}
+
+.vt-l-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vt-l-sec-head {
+  max-width: 620px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.vt-l-sec-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e4f3ef;
+  color: #14786f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.vt-l-sec-head h2 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0f2422;
+}
+
+.vt-l-sec-head p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #526764;
+}
+
+.vt-l-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vt-l-feature {
+  background: #ffffff;
+  border: 1px solid #d9e7e3;
+  border-radius: 18px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vt-l-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e6f3f1;
+  color: #14786f;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.vt-l-feature h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #132326;
+}
+
+.vt-l-feature p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #576c69;
+}
+
+.vt-l-cta-section {
+  padding: 72px 24px;
+  background: #ffffff;
+}
+
+.vt-l-cta-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 52px 44px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0d3b37 0%, #14786f 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  box-shadow: 0 24px 50px rgba(13, 59, 55, 0.2);
+}
+
+.vt-l-cta-copy {
+  max-width: 600px;
+}
+
+.vt-l-cta-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #d7f5ef;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.vt-l-cta-copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.vt-l-cta-copy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #d5ede9;
+}
+
+.vt-l-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vt-l-btn-white {
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0d3b37;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.vt-l-btn-white:hover {
+  background: #effaf7;
+  transform: translateY(-1px);
+}
+
+.vt-l-btn-outline-light {
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vt-l-btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vt-l-footer {
+  border-top: 1px solid #e1edea;
+  background: #f7fbfa;
+  padding: 36px 24px;
+}
+
+.vt-l-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.vt-l-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #132326;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.vt-l-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #14786f, #0d5a53);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.vt-l-brand-accent {
+  color: #14786f;
+}
+
+.vt-l-footer-note {
+  margin: 0;
+  font-size: 13px;
+  color: #5c716e;
+}
+
+@media (max-width: 820px) {
+  .vt-l-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .vt-l-cta-card {
+    padding: 34px 24px;
+  }
+}

@@ -1,0 +1,90 @@
+@import './theme.css';
+@import './darkTheme.css';
+
+/* Instant crisp rendering on SPA route transitions (no stuck opacity:0 fade-ins) */
+.hero *,
+.auth-page *,
+.submission-page * {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+.auth-card,
+.submission-card {
+  transform: none !important;
+}
+
+/* Remove faint corner artifact on auth cards */
+.auth-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Prevent floating review cards on landing hero from overlapping */
+@media (min-width: 721px) {
+  body:has(.hero) .review-float-clear {
+    right: 12px;
+    bottom: 102px;
+    width: 280px;
+  }
+
+  body:has(.hero) .review-float-warning {
+    left: 16px;
+    bottom: 10px;
+    width: 295px;
+  }
+}
+
+/* Keep 3-column feature grid balanced on 900px-1050px tablet screens */
+@media (min-width: 821px) and (max-width: 1050px) {
+  body:has(.hero) .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* React SPA shared helpers & stub layout */
+.stub-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.stub-card {
+  max-width: 620px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #dce6e8;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 14px 38px rgba(23, 37, 43, 0.06);
+}
+
+.stub-card h1 {
+  margin: 12px 0 10px;
+  font-size: 28px;
+  color: #17252b;
+}
+
+.stub-card p {
+  color: #5b6d72;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.stub-meta {
+  background: #f5f8f7;
+  border: 1px solid #dce6e8;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #2f4348;
+}
+
+.stub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
