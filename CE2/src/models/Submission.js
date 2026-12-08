@@ -21,6 +21,13 @@ const submissionSchema = new mongoose.Schema(
       trim: true
     },
 
+    studentEmail: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      default: null
+    },
+
     content: {
       type: String,
       required: true

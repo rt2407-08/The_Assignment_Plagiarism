@@ -2,6 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const upload = require("../middleware/uploadMiddleware");
+const { optionalToken } = require("../middleware/authMiddleware");
 
 const {
   createSubmission,
@@ -23,7 +24,7 @@ const handleOptionalUpload = (req, res, next) => {
 };
 
 // POST /api/submissions (supports JSON body and optional Multer file upload)
-router.post("/", handleOptionalUpload, createSubmission);
+router.post("/", optionalToken, handleOptionalUpload, createSubmission);
 
 // GET /api/submissions
 router.get("/", getAllSubmissions);
