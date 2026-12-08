@@ -5,14 +5,26 @@ VeriText is a full-stack academic integrity and source code / text similarity re
 
 The platform includes instructor and student authentication, a protected assignment dashboard, code generation, submission processing supporting direct input and file attachments (`.java`, `.py`, `.cpp`, `.txt`), cross-submission pairwise matrix computation, persistent similarity reports, and an interactive review dashboard with a real-time similarity threshold slider. Application data is persisted in MongoDB Atlas and managed through a modular Express REST API.
 
-* **Live Web Application:** [aarti3165-beai.github.io/The_Assignment_Plagiarism](https://aarti3165-beai.github.io/The_Assignment_Plagiarism/)
 * **Backend service:** [veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints base:** [veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
-* **GitHub repository:** [aarti3165-beai/The_Assignment_Plagiarism](https://github.com/aarti3165-beai/The_Assignment_Plagiarism)
+* **GitHub repository:** [rt2407-08/demoo](https://github.com/rt2407-08/demoo)
+
+---
+
+## 📦 Repository Folders (Evaluation Structure)
+
+| Folder | Stage | Description |
+| :--- | :--- | :--- |
+| **`CE1/`** | Continuous Evaluation 1 | Vanilla **HTML5, CSS3, JavaScript**, and browser **`localStorage`** prototype (instructor & student portals, client-side similarity analysis, and report view). |
+| **`CE2/`** | Continuous Evaluation 2 | Full **Node.js, Express, and MongoDB Atlas** backend following the **MVC** architecture with REST API endpoints, JWT auth, Multer uploads, duplicate-submission checks, and N-gram/Jaccard similarity engine. |
+| **`FE/`** | Final React Frontend | **React 19 + Vite** conversion of `CE1`, featuring React Router, Context state management (`AuthContext`, `ThemeContext`), dark/light theme toggle, and full integration with `CE2` APIs. |
+
+**Team Contributors:** Aarti Thakur, Ishita Dahiya, Krrish Makkar
 
 ---
 
 ## Table of contents
+* [Repository Folders](#-repository-folders-evaluation-structure)
 * [Project overview](#-project-overview)
 * [Features](#-features)
 * [How VeriText works](#-how-veritext-works)
@@ -227,8 +239,8 @@ The_Assignment_Plagiarism/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/aarti3165-beai/The_Assignment_Plagiarism.git
-cd The_Assignment_Plagiarism
+git clone https://github.com/rt2407-08/demoo.git
+cd demoo
 ```
 
 ### 2. Install backend dependencies (`CE2`)
@@ -316,10 +328,14 @@ All API responses are formatted in JSON. Authentication endpoints issue signed J
 ### Authentication
 | Method | Endpoint | Description | Access |
 | :---: | :--- | :--- | :---: |
-| `POST` | `/api/instructors/signup` | Register new instructor account | Public |
+| `POST` | `/api/auth/signup` / `/api/auth/register` | Register instructor account (standard auth alias) | Public |
+| `POST` | `/api/auth/login` | Authenticate instructor & return JWT token | Public |
+| `POST` | `/api/instructors/signup` / `/register` | Register new instructor account | Public |
 | `POST` | `/api/instructors/login` | Authenticate instructor & return JWT token | Public |
-| `POST` | `/api/students/signup` | Register student (requires unique student ID & email) | Public |
+| `GET` | `/api/instructors/me` | Fetch authenticated instructor profile | Instructor |
+| `POST` | `/api/students/signup` / `/register` | Register student (requires unique student ID & email) | Public |
 | `POST` | `/api/students/login` | Authenticate student via roll number or email | Public |
+| `GET` | `/api/students/me` | Fetch authenticated student profile | Student |
 
 Example Instructor Login Request:
 ```json
@@ -352,16 +368,16 @@ Example Instructor Login Response:
 | :---: | :--- | :--- | :---: |
 | `GET` | `/api/assignments` | List assignments (supports `?instructorId=` query) | Public |
 | `POST` | `/api/assignments` | Create assignment with questions and threshold | Instructor |
-| `GET` | `/api/assignments/:id` | Fetch assignment by MongoDB Object ID | Public |
-| `GET` | `/api/assignments/code/:code` | Fetch assignment by alphanumeric code (e.g. `VT-6D8RZ6`) | Public |
+| `GET` | `/api/assignments/code/:code` | Fetch assignment by alphanumeric code (e.g. `VT-6D8RZ6`; checks duplicate submission when student token/query is provided) | Public / Optional JWT |
+| `PATCH` | `/api/assignments/:id` | Update assignment settings or threshold | Instructor |
 | `DELETE` | `/api/assignments/:id` | Delete assignment record | Instructor |
 
 ### Submissions
 | Method | Endpoint | Description | Access |
 | :---: | :--- | :--- | :---: |
-| `GET` | `/api/submissions` | Retrieve submissions (supports `?assignmentId=`) | Public |
-| `POST` | `/api/submissions` | Submit answers (JSON body or multipart file upload) | Student |
-| `GET` | `/api/submissions/:id` | Retrieve single submission details | Public |
+| `GET` | `/api/submissions` | Retrieve all submissions | Public |
+| `GET` | `/api/submissions/assignment/:assignmentId` | Retrieve submissions for a specific assignment | Public |
+| `POST` | `/api/submissions` | Submit answers (JSON body or multipart file upload, enforces one submission per student) | Student / Optional JWT |
 
 Example JSON Submission Request:
 ```json
@@ -379,8 +395,11 @@ Content-Type: application/json
 ### Similarity Reports
 | Method | Endpoint | Description | Access |
 | :---: | :--- | :--- | :---: |
-| `GET` | `/api/assignments/:id/similarity-report` | Compute/retrieve server-side N-gram similarity report | Instructor |
+| `POST` | `/api/similarity-reports` | Persist a similarity report record | Instructor |
 | `GET` | `/api/similarity-reports` | List all persisted similarity reports | Instructor |
+| `GET` | `/api/similarity-reports/assignment/:id` | Compute/retrieve server-side N-gram similarity report for an assignment | Instructor |
+| `GET` | `/api/similarity-reports/submission/:submissionId` | Retrieve similarity reports linked to a submission | Instructor |
+| `GET` | `/api/assignments/:id/similarity-report` | Compute/retrieve similarity report by assignment ID or code | Instructor |
 
 Example Similarity Report Response:
 ```json
@@ -479,7 +498,7 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 | :--- | :--- | :--- | :---: |
 | **Backend API** | Render.com | [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com) | ✅ Live |
 | **Database** | MongoDB Atlas | Cloud Cluster (`0.0.0.0/0` Whitelist) | ✅ Connected |
-| **Source Code** | GitHub | [aarti3165-beai/The_Assignment_Plagiarism](https://github.com/aarti3165-beai/The_Assignment_Plagiarism) | ✅ Active |
+| **Source Code** | GitHub | [rt2407-08/demoo](https://github.com/rt2407-08/demoo) | ✅ Active |
 
 ### Deploying on Render.com
 1. Connect your GitHub repository to Render as a **Web Service**.
@@ -525,8 +544,7 @@ VeriText delivers full-stack academic integrity verification, automated submissi
 
 ## 🔗 Live Application Links
 
-* **Live Web Application:** [https://aarti3165-beai.github.io/The_Assignment_Plagiarism/](https://aarti3165-beai.github.io/The_Assignment_Plagiarism/)
 * **Live Backend Service:** [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints Directory:** [https://veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
 * **Sample Live Similarity Report:** [https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report](https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report)
-* **GitHub Repository:** [https://github.com/aarti3165-beai/VeriText](https://github.com/aarti3165-beai/VeriText)
+* **GitHub Repository:** [https://github.com/rt2407-08/demoo](https://github.com/rt2407-08/demoo)
