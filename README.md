@@ -5,6 +5,7 @@ VeriText is a full-stack academic integrity and source code / text similarity re
 
 The platform includes instructor and student authentication, a protected assignment dashboard, code generation, submission processing for text and code answers, cross-submission pairwise matrix computation, persistent similarity reports, and an interactive review dashboard with a real-time similarity threshold slider. Application data is persisted in MongoDB Atlas and managed through a modular Express REST API.
 
+* **Live Frontend (React App):** [demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/)
 * **Backend service:** [veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints base:** [veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
 * **GitHub repository:** [rt2407-08/demoo](https://github.com/rt2407-08/demoo)
@@ -509,6 +510,7 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 ### Current Live Services
 | Component | Hosting Provider | URL | Status |
 | :--- | :--- | :--- | :---: |
+| **Frontend (React)** | Render.com | [https://demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/) | ✅ Live |
 | **Backend API** | Render.com | [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com) | ✅ Live |
 | **Database** | MongoDB Atlas | Cloud Cluster (`0.0.0.0/0` Whitelist) | ✅ Connected |
 | **Source Code** | GitHub | [rt2407-08/demoo](https://github.com/rt2407-08/demoo) | ✅ Active |
@@ -556,6 +558,7 @@ VeriText delivers full-stack academic integrity verification, automated submissi
 
 ## 🔗 Live Application Links
 
+* **Live Frontend Application:** [https://demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/)
 * **Live Backend Service:** [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints Directory:** [https://veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
 * **Sample Live Similarity Report:** [https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report](https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report)
