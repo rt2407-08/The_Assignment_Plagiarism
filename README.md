@@ -1,9 +1,9 @@
 # VeriText 🔍
 ### Analyze submissions. Detect similarities. Ensure academic integrity.
 
-VeriText is a full-stack academic integrity and source code / text similarity review web application designed to help instructors review student submissions and detect plagiarism across assignments. Instead of relying on brittle manual checks or basic keyword matching, VeriText processes text answers and uploaded code files through a server-side **N-gram tokenizer and Jaccard similarity coefficient engine**.
+VeriText is a full-stack academic integrity and source code / text similarity review web application designed to help instructors review student submissions and detect plagiarism across assignments. Instead of relying on brittle manual checks or basic keyword matching, VeriText processes text answers and source code submissions through a server-side **N-gram tokenizer and Jaccard similarity coefficient engine**.
 
-The platform includes instructor and student authentication, a protected assignment dashboard, code generation, submission processing supporting direct input and file attachments (`.java`, `.py`, `.cpp`, `.txt`), cross-submission pairwise matrix computation, persistent similarity reports, and an interactive review dashboard with a real-time similarity threshold slider. Application data is persisted in MongoDB Atlas and managed through a modular Express REST API.
+The platform includes instructor and student authentication, a protected assignment dashboard, code generation, submission processing for text and code answers, cross-submission pairwise matrix computation, persistent similarity reports, and an interactive review dashboard with a real-time similarity threshold slider. Application data is persisted in MongoDB Atlas and managed through a modular Express REST API.
 
 * **Backend service:** [veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints base:** [veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
@@ -16,7 +16,7 @@ The platform includes instructor and student authentication, a protected assignm
 | Folder | Stage | Description |
 | :--- | :--- | :--- |
 | **`CE1/`** | Continuous Evaluation 1 | Vanilla **HTML5, CSS3, JavaScript**, and browser **`localStorage`** prototype (instructor & student portals, client-side similarity analysis, and report view). |
-| **`CE2/`** | Continuous Evaluation 2 | Full **Node.js, Express, and MongoDB Atlas** backend following the **MVC** architecture with REST API endpoints, JWT auth, Multer uploads, duplicate-submission checks, and N-gram/Jaccard similarity engine. |
+| **`CE2/`** | Continuous Evaluation 2 | Full **Node.js, Express, and MongoDB Atlas** backend following the **MVC** architecture with REST API endpoints, JWT auth, duplicate-submission checks, and N-gram/Jaccard similarity engine. |
 | **`FE/`** | Final React Frontend | **React 19 + Vite** conversion of `CE1`, featuring React Router, Context state management (`AuthContext`, `ThemeContext`), dark/light theme toggle, and full integration with `CE2` APIs. |
 
 **Team Contributors:** Aarti Thakur, Ishita Dahiya, Krrish Makkar
@@ -50,8 +50,8 @@ The platform includes instructor and student authentication, a protected assignm
 Evaluating academic submissions manually becomes impractical as class sizes scale. VeriText solves this challenge through an automated, server-driven workflow:
 
 1. **Assignment creation:** The instructor creates an assignment with custom text and code questions, word/character constraints, target programming languages, and a baseline similarity threshold.
-2. **Student submissions:** Students authenticate using their university roll numbers and submit typed answers or upload program source code files.
-3. **Server-side pipeline:** Submissions are parsed in-memory using Multer buffer extraction and stored securely in MongoDB Atlas.
+2. **Student submissions:** Students authenticate using their university roll numbers and submit text or source code answers.
+3. **Server-side pipeline:** Submissions are validated on the server and stored securely in MongoDB Atlas.
 4. **Algorithmic analysis:** The backend tokenizes all submissions into character and word $n$-grams, computes pairwise Jaccard similarity coefficients, and flags high-risk pairs.
 5. **Interactive reporting:** Instructors review detailed comparisons on a dedicated report page equipped with a live threshold slider, 4 summary stat cards, and side-by-side monospace answer comparisons.
 
@@ -78,7 +78,6 @@ The frontend is built with HTML5, CSS3, modern JavaScript, and React (Vite). The
 ### Student submission portal
 * **Assignment code lookup:** Students fetch real-time assignment details and questions directly from the cloud backend.
 * **Multi-question response:** Input fields dynamically render according to question types (text area or syntax-highlighted code editor).
-* **Multer file attachment pipeline:** Accepts source code file uploads (`.java`, `.py`, `.cpp`, `.txt`) with in-memory buffer extraction.
 * **Submission receipt:** Immediate confirmation with unique submission IDs and server timestamps.
 
 ### Similarity reports & analytics
@@ -110,8 +109,8 @@ A typical user workflow:
 
 1. **Instructor registers or logs in:** The backend verifies credentials, signs a role-aware JWT token, and returns the instructor profile.
 2. **Create an assignment:** The instructor specifies title, questions (text or code), target programming language, and similarity threshold. The server assigns an assignment code (e.g. `VT-6D8RZ6`).
-3. **Students join and submit:** Students log in with their roll number, enter the assignment code, and submit their solutions (typed or uploaded files).
-4. **Backend ingestion:** Express and Multer process incoming requests, extract file buffers, and persist submission records into MongoDB Atlas.
+3. **Students join and submit:** Students log in with their roll number, enter the assignment code, and submit their solutions.
+4. **Backend ingestion:** Express validates incoming requests and persists submission records into MongoDB Atlas.
 5. **Generate similarity report:** When the instructor accesses the report page, the backend retrieves all assignment submissions, runs the N-gram tokenization and Jaccard scoring engine, and builds a cross-submission pair matrix.
 6. **Review & adjust:** The instructor reviews flagged submissions, adjusts the similarity threshold slider to filter pairs, and expands side-by-side answer comparisons.
 
@@ -126,7 +125,6 @@ A typical user workflow:
 | **Architecture** | MVC Pattern | Strict separation of Models, Views, Controllers, Routes, and Middleware |
 | **Database** | MongoDB Atlas, Mongoose ODM | Cloud storage for users, assignments, submissions, and reports |
 | **Similarity Engine** | Custom Server-Side N-Gram Tokenizer | Character and word n-gram generation and Jaccard similarity computation |
-| **File Uploads** | Multer | Memory-storage buffer parsing for code/text attachments (`.java`, `.py`, etc.) |
 | **Authentication** | JSON Web Tokens (JWT), Bcrypt.js | Stateless role-based authorization and salted password hashing |
 | **API Testing** | Postman / Thunder Client | Automated endpoint verification, response validation, and test suites |
 | **Hosting** | Render.com | Cloud web service hosting with automatic branch deployments |
@@ -150,7 +148,7 @@ VeriText follows a strict **Model-View-Controller (MVC)** architectural pattern 
          │
          ▼
  ┌────────────────┐
- │   Middleware   │ ──────> JWT Authentication Guard & Multer Memory Storage Pipeline
+ │   Middleware   │ ──────> JWT Authentication Guard
  └───────┬────────┘
          │
          ▼
@@ -169,7 +167,7 @@ VeriText follows a strict **Model-View-Controller (MVC)** architectural pattern 
 * **View:** The user interface presentation layer located in `FE/` (React + Vite) and `CE1/` (Vanilla HTML/CSS/JS + `localStorage`), providing interactive dashboards, real-time threshold filtering, and comparison tables.
 * **Controller:** Contains core business logic, input sanitization, database queries, and response formatting (`CE2/src/controllers/`).
 * **Route:** Maps HTTP methods and URL paths to specific controller handlers (`CE2/src/routes/`).
-* **Middleware:** Performs cross-cutting tasks such as role-based JWT validation (`authMiddleware.js`) and in-memory file uploads (`uploadMiddleware.js`).
+* **Middleware:** Performs cross-cutting tasks such as role-based JWT validation (`authMiddleware.js`).
 * **Utils / Engines:** Standalone algorithmic logic (`ngramSimilarity.js`, `submissionCheck.js`) handles tokenization, normalization, Jaccard mathematics, and duplicate submission checks independently of HTTP controllers.
 
 ---
@@ -195,7 +193,7 @@ The_Assignment_Plagiarism/
 │   │   │   ├── assignmentController.js     # Assignment CRUD & code generation
 │   │   │   ├── instructorController.js     # Instructor signup & JWT login
 │   │   │   ├── studentController.js        # Student signup & roll-number login
-│   │   │   ├── submissionController.js     # Text & Multer file submissions
+│   │   │   ├── submissionController.js     # Student submission processing & retrieval
 │   │   │   └── similarityReportController.js # Pairwise n-gram report calculation
 │   │   ├── middleware/                     # Request interceptors
 │   │   │   ├── authMiddleware.js           # JWT role validation (instructor/student)
@@ -393,7 +391,7 @@ Example Instructor Login Response:
 | :---: | :--- | :--- | :---: |
 | `GET` | `/api/submissions` | Retrieve all submissions | Public |
 | `GET` | `/api/submissions/assignment/:assignmentId` | Retrieve submissions for a specific assignment | Public |
-| `POST` | `/api/submissions` | Submit answers (JSON body or multipart file upload, enforces one submission per student) | Student / Optional JWT |
+| `POST` | `/api/submissions` | Submit answers (JSON body, enforces one submission per student) | Student / Optional JWT |
 
 Example JSON Submission Request:
 ```json
@@ -485,7 +483,7 @@ For $M$ submissions, the engine evaluates all $\frac{M(M-1)}{2}$ unique unordere
 | `instructors` | Faculty accounts & authentication | `name`, `email`, `password` (bcrypt), `department`, `role: "instructor"` |
 | `students` | Student accounts & enrollment | `name`, `studentId` (roll number), `email`, `password` (bcrypt), `role: "student"` |
 | `assignments` | Assignment definitions & constraints | `title`, `assignmentCode`, `questions` (array), `similarityThreshold`, `instructorId` |
-| `submissions` | Student submissions & attachments | `assignmentId`, `studentName`, `studentId`, `content`, `fileName`, `submittedAt` |
+| `submissions` | Student submissions | `assignmentId`, `studentName`, `studentId`, `content`, `submittedAt` |
 | `similarityreports` | Persisted cross-submission analysis | `assignmentId`, `assignmentCode`, `totalSubmissions`, `flaggedCount`, `pairs` |
 
 ---
@@ -498,12 +496,11 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 2. **Instructor Auth:** `POST /api/instructors/login` — authenticate and copy the returned JWT token.
 3. **Create Assignment:** `POST /api/assignments` — add `Authorization: Bearer <token>` and create an assignment. Note the returned `assignmentCode` (e.g. `VT-6D8RZ6`).
 4. **Student Auth:** `POST /api/students/login` — log in with roll number `2410993999`.
-5. **Submit Answers:** `POST /api/submissions` — submit JSON answers or upload a `.java` file using multipart form-data.
+5. **Submit Answers:** `POST /api/submissions` — submit JSON answers.
 6. **Generate Report:** `GET /api/assignments/:id/similarity-report` — view computed similarity scores, average percentages, and flagged pairs.
 
 ### Postman Notes:
 * Set collection variable `baseUrl` to `https://veritext-backend-oe56.onrender.com/api` for cloud testing, or `http://localhost:5000/api` for local testing.
-* When testing file uploads in Postman, select **Body** → **form-data**, set the key to `file`, and choose **File** type to attach your `.java` or `.py` source file.
 
 ---
 
@@ -548,7 +545,6 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 * **Keep `.env` out of Git:** Production secrets (`MONGODB_URI`, `JWT_SECRET`) must never be committed to public repositories. Verified `.gitignore` rules protect `.env` files.
 * **Password Hashing:** Passwords are never stored in plaintext. `bcryptjs` is applied server-side with 10 salt rounds before database persistence.
 * **Stateless Authorization:** Secure JWT signatures prevent client-side credential spoofing. Token expiration ensures stale sessions expire automatically.
-* **Memory File Buffering:** Multer processes uploaded source code in memory buffers rather than saving unverified executable files to server disks.
 
 ---
 
