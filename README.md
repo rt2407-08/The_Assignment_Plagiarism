@@ -95,10 +95,10 @@ The frontend is built with HTML5, CSS3, modern JavaScript, and React (Vite). The
 ## 📸 Screenshots
 
 ### 1. Landing Page
-![VeriText Landing Page](docs/screenshots/landing_page.jpg)
+![VeriText Landing Page](docs/screenshots/landing_page.png)
 
 ### 2. Instructor Dashboard & Similarity Reports
-![Instructor Dashboard](docs/screenshots/instructor_dashboard.jpg)
+![Instructor Dashboard](docs/screenshots/instructor_dashboard.png)
 
 ### 3. Student Submission Portal
 ![Student Submission Portal](docs/screenshots/student_portal.png)
