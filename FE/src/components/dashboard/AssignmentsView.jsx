@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AssignmentDetailsModal from './AssignmentDetailsModal';
 
 export default function AssignmentsView({
   assignments,
@@ -9,6 +10,7 @@ export default function AssignmentsView({
 }) {
   const [search, setSearch] = useState('');
   const [copiedCode, setCopiedCode] = useState('');
+  const [viewingAssignment, setViewingAssignment] = useState(null);
 
   function handleCopyCode(code) {
     if (navigator.clipboard?.writeText) {
@@ -41,6 +43,7 @@ export default function AssignmentsView({
       questions,
       codeCount,
       textCount,
+      submissions: matchedSubmissions,
       submissionCount: matchedSubmissions.length,
     };
   });
@@ -158,6 +161,14 @@ export default function AssignmentsView({
                 <div className="dash-assignment-actions">
                   <button
                     type="button"
+                    className="dash-btn-secondary"
+                    style={{ padding: '8px 14px', fontSize: '12px' }}
+                    onClick={() => setViewingAssignment(assignment)}
+                  >
+                    View Assignment
+                  </button>
+                  <button
+                    type="button"
                     className="dash-btn-outline"
                     onClick={() => onViewAssignmentReports(assignment.idStr)}
                   >
@@ -185,6 +196,14 @@ export default function AssignmentsView({
       <div className="table-footer">
         Showing {visibleAssignments.length} of {assignments.length} assignments
       </div>
+
+      <AssignmentDetailsModal
+        assignment={viewingAssignment}
+        copiedCode={copiedCode}
+        onCopyCode={handleCopyCode}
+        onViewReports={onViewAssignmentReports}
+        onClose={() => setViewingAssignment(null)}
+      />
     </section>
   );
 }

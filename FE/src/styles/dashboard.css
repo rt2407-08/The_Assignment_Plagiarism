@@ -1647,6 +1647,7 @@ td {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 /* Light-Mode Create & Success Modals */
