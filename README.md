@@ -5,9 +5,9 @@ VeriText is a full-stack academic integrity and source code / text similarity re
 
 The platform includes instructor and student authentication, a protected assignment dashboard, code generation, submission processing for text and code answers, cross-submission pairwise matrix computation, persistent similarity reports, and an interactive review dashboard with a real-time similarity threshold slider. Application data is persisted in MongoDB Atlas and managed through a modular Express REST API.
 
-* **Live Frontend (React App):** [demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/)
-* **Backend service:** [veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
-* **API Endpoints base:** [veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
+* **Live Frontend (React):** [https://demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/)
+* **Live Backend API:** [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
+* **API Endpoints base:** [https://veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
 * **GitHub repository:** [rt2407-08/demoo](https://github.com/rt2407-08/demoo)
 
 ---
@@ -511,11 +511,11 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 | Component | Hosting Provider | URL | Status |
 | :--- | :--- | :--- | :---: |
 | **Frontend (React)** | Render.com | [https://demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/) | ✅ Live |
-| **Backend API** | Render.com | [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com) | ✅ Live |
+| **Backend API** | Render.com | [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/) | ✅ Live |
 | **Database** | MongoDB Atlas | Cloud Cluster (`0.0.0.0/0` Whitelist) | ✅ Connected |
 | **Source Code** | GitHub | [rt2407-08/demoo](https://github.com/rt2407-08/demoo) | ✅ Active |
 
-### Deploying on Render.com
+### Deploying Backend (`CE2`) on Render.com
 1. Connect your GitHub repository to Render as a **Web Service**.
 2. Configure build and start parameters:
    * **Root Directory:** `CE2`
@@ -526,6 +526,15 @@ A pre-built Postman collection is configured to test the full API lifecycle:
    * `MONGODB_URI`: `mongodb+srv://<user>:<password>@cluster0.g6nere2.mongodb.net/VeriText?retryWrites=true&w=majority`
    * `JWT_SECRET`: `your_super_secret_jwt_key_2026`
 4. In MongoDB Atlas **Network Access**, ensure `0.0.0.0/0` (Allow Access from Anywhere) is active so Render's dynamic cloud IP addresses can connect.
+
+### Deploying Frontend (`FE`) on Render.com
+1. Connect `rt2407-08/demoo` (`main` branch) to Render as a **Static Site**.
+2. Configure build and publish settings:
+   * **Root Directory:** `FE`
+   * **Build Command:** `npm install && npm run build`
+   * **Publish Directory:** `dist`
+3. Under **Redirects/Rewrites**, add the SPA fallback rule so React Router paths work on direct access and refresh:
+   * **Source:** `/*` → **Destination:** `/index.html` → **Action:** `Rewrite`
 
 ---
 
