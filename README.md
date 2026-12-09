@@ -32,6 +32,7 @@ The platform includes instructor and student authentication, a protected assignm
 * [How VeriText works](#-how-veritext-works)
 * [Technology stack](#-technology-stack)
 * [Architecture](#-architecture)
+* [Application Flow (Flowcharts)](#-application-flow-flowcharts)
 * [Project structure](#-project-structure)
 * [Run the project locally](#-run-the-project-locally)
 * [Environment variables](#-environment-variables)
@@ -170,6 +171,143 @@ VeriText follows a strict **Model-View-Controller (MVC)** architectural pattern 
 * **Route:** Maps HTTP methods and URL paths to specific controller handlers (`CE2/src/routes/`).
 * **Middleware:** Performs cross-cutting tasks such as role-based JWT validation (`authMiddleware.js`).
 * **Utils / Engines:** Standalone algorithmic logic (`ngramSimilarity.js`, `submissionCheck.js`) handles tokenization, normalization, Jaccard mathematics, and duplicate submission checks independently of HTTP controllers.
+
+---
+
+## 🔄 Application Flow (Flowcharts)
+
+### 1. Complete User Journey
+
+```mermaid
+flowchart TD
+    A["🌐 Open / (LandingPage)"] --> B{"Select Role"}
+
+    B -->|"Instructor"| C{"Authenticated?"}
+    C -->|"No"| D["🔐 Login / Signup (/login, /signup)"]
+    D --> E["📊 Instructor Dashboard (/dashboard)"]
+    C -->|"Yes"| E
+
+    E --> F["➕ Create Assignment Modal"]
+    E --> G["📁 Assignments View"]
+    E --> H["📑 Similarity Reports"]
+
+    F -->|"POST /api/assignments"| I["🏷️ Code VT-XXXXXX Generated"]
+    G --> J["👁️ View Assignment Modal"]
+    G --> K["🗑️ Delete Assignment"]
+
+    H --> L["⚑ Flagged pairs (≥ 60%)"]
+    H --> M["◷ Moderate (30–59%)"]
+    H --> N["🎚️ Similarity Threshold Slider"]
+    L --> O["🔍 Detailed Report & Side-by-Side Diff"]
+    M --> O
+    N --> O
+
+    B -->|"Student"| P{"Authenticated?"}
+    P -->|"No"| Q["🎓 Student Login / Signup (/student-login)"]
+    Q --> R["📝 Student Portal (/student)"]
+    P -->|"Yes"| R
+
+    R --> S["🔑 Enter Assignment Code (VT-XXXXXX)"]
+    S --> T["📤 Submit Text & Code Answers"]
+
+    style A fill:#0ea5e9,color:#ffffff,stroke:#0284c7
+    style E fill:#3b82f6,color:#ffffff,stroke:#2563eb
+    style R fill:#14b8a6,color:#ffffff,stroke:#0d9488
+    style I fill:#10b981,color:#ffffff,stroke:#059669
+    style L fill:#ef4444,color:#ffffff,stroke:#dc2626
+    style M fill:#f59e0b,color:#111827,stroke:#d97706
+    style O fill:#6366f1,color:#ffffff,stroke:#4f46e5
+```
+
+### 2. Student Submission & Duplicate-Check Flow
+
+```mermaid
+flowchart TD
+    A["🎓 Open Student Portal (/student)"] --> B["🔑 Enter Assignment Code (VT-XXXXXX)"]
+    B --> C["GET /api/assignments/code/:code"]
+    C --> D{"Already Submitted? (submissionCheck.js)"}
+
+    D -->|"Yes"| E["⛔ 403 Error: Already Submitted"]
+    D -->|"No"| F["📋 Render Text & Code Questions"]
+
+    F --> G["✍️ Enter Answers & Word-Limit Check"]
+    G --> H["📤 Click Submit Answers"]
+    H --> I{"Client + Server Validation"}
+
+    I -->|"Missing / Invalid Limits"| J["❌ Show Validation Error"]
+    I -->|"Valid"| K["POST /api/submissions (CE2 Express + MongoDB)"]
+
+    K --> L["💾 Save Submission Record"]
+    L --> M["📊 Available to Instructor Similarity Matrix"]
+    M --> N["✅ Submission Confirmed"]
+
+    style A fill:#8b5cf6,color:#ffffff,stroke:#7c3aed
+    style E fill:#ef4444,color:#ffffff,stroke:#dc2626
+    style H fill:#0ea5e9,color:#ffffff,stroke:#0284c7
+    style J fill:#ef4444,color:#ffffff,stroke:#dc2626
+    style N fill:#10b981,color:#ffffff,stroke:#059669
+```
+
+### 3. N-Gram & Jaccard Similarity Engine Pipeline
+
+```mermaid
+flowchart TD
+    A["📥 Load Assignment Submissions (M total)"] --> B["🔗 Build M(M-1)/2 Submission Pairs"]
+    B --> C["🔄 For Each Question in Pair"]
+    C --> D{"Question Type?"}
+
+    D -->|"Text Answer"| E["🧹 Normalize Case & Strip Punctuation"]
+    E --> F["🔤 Generate Word 3-Grams"]
+
+    D -->|"Code Submission"| G["🧹 Strip Comments & Normalize Whitespace"]
+    G --> H["🧩 Generate Token / Character N-Grams"]
+
+    F --> I["📐 Compute Intersection |A ∩ B| & Union |A ∪ B|"]
+    H --> I
+
+    I --> J["📊 Jaccard Score J(A,B) = |A ∩ B| / |A ∪ B|"]
+    J --> K["📈 Aggregate Overall Pair Similarity (0% – 100%)"]
+    K --> L{"Classify Risk Band"}
+
+    L -->|"≥ 60%"| M["🔴 High Similarity (Flagged pairs)"]
+    L -->|"30% – 59%"| N["🟡 Moderate Similarity (30–59% tab)"]
+    L -->|"< 30%"| O["🟢 Lower Similarity"]
+
+    M --> P["📑 Render Table & Side-by-Side Comparison"]
+    N --> P
+    O --> P
+
+    style D fill:#6366f1,color:#ffffff,stroke:#4f46e5
+    style L fill:#6366f1,color:#ffffff,stroke:#4f46e5
+    style M fill:#ef4444,color:#ffffff,stroke:#dc2626
+    style N fill:#f59e0b,color:#111827,stroke:#d97706
+    style O fill:#10b981,color:#ffffff,stroke:#059669
+    style P fill:#0ea5e9,color:#ffffff,stroke:#0284c7
+```
+
+### 4. Client-Server API & Auth Routing Flow
+
+```mermaid
+flowchart LR
+    A["⚛️ React App (FE) + ThemeContext"] --> B{"AuthContext & ProtectedRoute"}
+    B -->|"Unauthenticated"| C["🔐 Redirect to Login"]
+    B -->|"Valid Role & JWT"| D["🌐 api.js Request"]
+
+    D --> E{"Window Hostname?"}
+    E -->|"localhost / 127.0.0.1"| F["🖥️ http://127.0.0.1:5000/api"]
+    E -->|"Render Production"| G["☁️ veritext-backend-oe56.onrender.com/api"]
+
+    F --> H["⚙️ CE2 Express + JWT Middleware"]
+    G --> H
+    H --> I["🗄️ MongoDB Atlas (VeriText DB)"]
+    I --> J["🔄 Update Dashboard / Portal UI"]
+
+    style A fill:#0ea5e9,color:#ffffff,stroke:#0284c7
+    style C fill:#ef4444,color:#ffffff,stroke:#dc2626
+    style F fill:#3b82f6,color:#ffffff,stroke:#2563eb
+    style G fill:#14b8a6,color:#ffffff,stroke:#0d9488
+    style J fill:#10b981,color:#ffffff,stroke:#059669
+```
 
 ---
 
