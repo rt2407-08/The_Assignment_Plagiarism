@@ -27,6 +27,7 @@ The platform includes instructor and student authentication, a protected assignm
 * [Repository Folders](#-repository-folders-evaluation-structure)
 * [Project overview](#-project-overview)
 * [Features](#-features)
+* [Screenshots](#-screenshots)
 * [How VeriText works](#-how-veritext-works)
 * [Technology stack](#-technology-stack)
 * [Architecture](#-architecture)
@@ -87,6 +88,19 @@ The frontend is built with HTML5, CSS3, modern JavaScript, and React (Vite). The
 * **Status indicators:** Automatic classification into `HIGH` (flagged), `REVIEW` (moderate), and `LOW` (safe) risk bands.
 * **Question-by-question breakdown:** Detailed question-level similarity percentages comparing specific answers.
 * **Side-by-side comparison toggle:** Monospace preformatted code diff blocks allowing instructors to inspect matching tokens side by side.
+
+---
+
+## 📸 Screenshots
+
+### 1. Landing Page
+![VeriText Landing Page](docs/screenshots/landing_page.jpg)
+
+### 2. Instructor Dashboard & Similarity Reports
+![Instructor Dashboard](docs/screenshots/instructor_dashboard.jpg)
+
+### 3. Student Submission Portal
+![Student Submission Portal](docs/screenshots/student_portal.png)
 
 ---
 
@@ -223,6 +237,8 @@ The_Assignment_Plagiarism/
 │   ├── package.json                        # Frontend dependencies (React, Vite)
 │   └── vite.config.js                      # Vite configuration
 │
+├── docs/                                   # Documentation screenshots
+│   └── screenshots/                        # UI screenshots embedded in README
 ├── .gitignore                              # Protects secrets (.env), node_modules & build artifacts
 └── README.md                               # Project documentation
 ```
