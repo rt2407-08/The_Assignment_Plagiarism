@@ -48,11 +48,11 @@ export default function DashboardSidebar({
         <button
           type="button"
           className={
-            activePage === 'Needs review' ? 'nav-item active' : 'nav-item'
+            activePage === 'Moderate (30–59%)' ? 'nav-item active' : 'nav-item'
           }
-          onClick={() => onSelectView('Needs review', 'Needs review')}
+          onClick={() => onSelectView('Moderate (30–59%)', 'Moderate (30–59%)')}
         >
-          <span>◷</span> Needs review
+          <span>◷</span> Moderate (30–59%)
         </button>
 
         <div

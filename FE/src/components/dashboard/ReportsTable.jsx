@@ -1,6 +1,6 @@
 function getStatusLabel(similarity) {
   if (similarity >= 60) return 'High similarity';
-  if (similarity >= 30) return 'Needs review';
+  if (similarity >= 30) return 'Moderate similarity';
   return 'Lower similarity';
 }
 
@@ -33,7 +33,7 @@ export default function ReportsTable({
   onThresholdChange,
   onSelectReport,
 }) {
-  const tabs = ['All reports', 'Flagged pairs', 'Needs review'];
+  const tabs = ['All reports', 'Flagged pairs', 'Moderate (30–59%)'];
 
   return (
     <section className="reports-panel">
@@ -91,7 +91,7 @@ export default function ReportsTable({
             {tab === 'Flagged pairs' && flaggedCount > 0 && (
               <span className="tab-count">{flaggedCount}</span>
             )}
-            {tab === 'Needs review' && reviewCount > 0 && (
+            {tab === 'Moderate (30–59%)' && reviewCount > 0 && (
               <span className="tab-count">{reviewCount}</span>
             )}
           </button>

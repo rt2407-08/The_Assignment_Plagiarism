@@ -2,7 +2,7 @@ import { getLanguageName } from '../../utils/submissionParser';
 
 function getStatusLabel(similarity) {
   if (similarity >= 60) return 'High similarity';
-  if (similarity >= 30) return 'Needs review';
+  if (similarity >= 30) return 'Moderate similarity';
   return 'Lower similarity';
 }
 

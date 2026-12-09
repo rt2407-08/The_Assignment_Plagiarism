@@ -230,7 +230,7 @@ export default function DashboardPage() {
       const matchesTab =
         activeTab === 'All reports' ||
         (activeTab === 'Flagged pairs' && report.similarity >= 60) ||
-        (activeTab === 'Needs review' &&
+        (activeTab === 'Moderate (30–59%)' &&
           report.similarity >= 30 &&
           report.similarity < 60);
 
