@@ -8,7 +8,6 @@ The platform includes instructor and student authentication, a protected assignm
 * **Live Frontend (React):** [https://demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/)
 * **Live Backend API:** [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints base:** [https://veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
-* **GitHub repository:** [rt2407-08/demoo](https://github.com/rt2407-08/demoo)
 
 ---
 
@@ -392,8 +391,8 @@ The_Assignment_Plagiarism/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/rt2407-08/demoo.git
-cd demoo
+git clone https://github.com/rt2407-08/The_Assignment_Plagiarism.git
+cd The_Assignment_Plagiarism
 ```
 
 ### 2. Install backend dependencies (`CE2`)
@@ -651,7 +650,6 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 | **Frontend (React)** | Render.com | [https://demoo-1r2n.onrender.com](https://demoo-1r2n.onrender.com/) | ✅ Live |
 | **Backend API** | Render.com | [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/) | ✅ Live |
 | **Database** | MongoDB Atlas | Cloud Cluster (`0.0.0.0/0` Whitelist) | ✅ Connected |
-| **Source Code** | GitHub | [rt2407-08/demoo](https://github.com/rt2407-08/demoo) | ✅ Active |
 
 ### Deploying Backend (`CE2`) on Render.com
 1. Connect your GitHub repository to Render as a **Web Service**.
@@ -666,7 +664,7 @@ A pre-built Postman collection is configured to test the full API lifecycle:
 4. In MongoDB Atlas **Network Access**, ensure `0.0.0.0/0` (Allow Access from Anywhere) is active so Render's dynamic cloud IP addresses can connect.
 
 ### Deploying Frontend (`FE`) on Render.com
-1. Connect `rt2407-08/demoo` (`main` branch) to Render as a **Static Site**.
+1. Connect your GitHub repository (`main` branch) to Render as a **Static Site**.
 2. Configure build and publish settings:
    * **Root Directory:** `FE`
    * **Build Command:** `npm install && npm run build`
@@ -709,4 +707,3 @@ VeriText delivers full-stack academic integrity verification, automated submissi
 * **Live Backend Service:** [https://veritext-backend-oe56.onrender.com](https://veritext-backend-oe56.onrender.com/)
 * **API Endpoints Directory:** [https://veritext-backend-oe56.onrender.com/api](https://veritext-backend-oe56.onrender.com/api)
 * **Sample Live Similarity Report:** [https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report](https://veritext-backend-oe56.onrender.com/api/assignments/VT-6D8RZ6/similarity-report)
-* **GitHub Repository:** [https://github.com/rt2407-08/demoo](https://github.com/rt2407-08/demoo)
